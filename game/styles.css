@@ -1,0 +1,44 @@
+/* EMBERWICK stage: the labyrinth fills the window, letterboxed on a drowned
+   backdrop, canvas scaled crisply to whatever screen holds it. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse at 50% 38%, #12242e 0%, #060a12 68%);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+#game {
+  width: min(1280px, 100%);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  display: block;
+  border: 2px solid rgba(216, 178, 92, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 90px rgba(255, 170, 70, 0.10);
+  background: #060a12;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#fallback {
+  color: #e8d5aa;
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+#stage:has(#game) #fallback {
+  display: none;
+}
